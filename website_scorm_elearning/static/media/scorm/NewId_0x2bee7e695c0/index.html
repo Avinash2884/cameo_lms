@@ -1,0 +1,15 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SCORM Test Course</title>
+  <script type="text/javascript" src="scormdriver.js"></script>
+</head>
+<body onload="doInitialize();" onunload="doTerminate();">
+  <h1>SCORM Test Course</h1>
+  <p>This is a simple SCORM 1.2 package to test upload in Odoo 19 eLearning.</p>
+  <button onclick="doSetValue('cmi.core.lesson_status','completed'); doCommit(); alert('Lesson marked as completed');">
+    Mark Complete
+  </button>
+</body>
+</html>

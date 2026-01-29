@@ -1,0 +1,221 @@
+<templates xml:space="preserve">
+    <t t-name="NursePracticeQuiz">
+        <div class="quiz-page">
+            <!-- Header -->
+            <div class="page-header">
+                <h2>Assigned Modules</h2>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb-section">
+                <span class="breadcrumb-label">Overview :</span>
+                <a href="#" class="breadcrumb-link" t-on-click.prevent="backToLessons">
+                    <t t-esc="state.currentCourse.title"/>
+                </a>
+                <t t-if="state.quizStarted">
+                    <span class="breadcrumb-separator">›</span>
+                    <span class="breadcrumb-current">Practice Quiz</span>
+                </t>
+            </div>
+
+            <!-- Main Content -->
+            <t t-if="!state.quizStarted">
+                <!-- Quiz Start View -->
+                <div class="quiz-start-section">
+                    <!-- Course Details and Learning Objectives Row -->
+                    <div class="info-cards-row">
+                        <!-- Left Card: Course Details -->
+                        <div class="info-card">
+                            <h3 class="card-title" t-esc="state.currentCourse.title"/>
+
+                            <div class="detail-item">
+                                <div class="detail-left">
+                                    <i class="fa fa-clock-o"></i>
+                                    <span>Duration</span>
+                                </div>
+                                <div class="detail-right" t-esc="state.courseDetails.total_duration || '3-4 hours'"/>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-left">
+                                    <i class="fa fa-user"></i>
+                                    <span>Module Author</span>
+                                </div>
+                                <div class="detail-right" t-esc="state.courseDetails.module_author || 'Infection Control Team'"/>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-left">
+                                    <i class="fa fa-book"></i>
+                                    <span>Who Should Take It</span>
+                                </div>
+                                <div class="detail-right" t-esc="state.courseDetails.who_should_take || 'All nurses handling patient medication'"/>
+                            </div>
+
+                            <div class="detail-item">
+                                <div class="detail-left">
+                                    <i class="fa fa-check"></i>
+                                    <span>Completion Requirement</span>
+                                </div>
+                                <div class="detail-right">100% lessons + quiz + simulation</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Card: Learning Objectives -->
+                        <t t-if="state.learningObjectives">
+                            <div class="info-card">
+                                <h3 class="card-title">
+                                    <i class="fa fa-bullseye"></i>
+                                    Learning Objectives
+                                </h3>
+                                <div class="objectives-list">
+                                    <t t-foreach="state.learningObjectives.split('•').filter(item => item.trim())" t-as="objective" t-key="objective_index">
+                                        <div class="objective-item">
+                                            <span class="bullet">•</span>
+                                            <span t-esc="objective.trim()"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Quiz Section -->
+                    <div class="quiz-intro-section">
+                        <div class="quiz-header-row">
+                            <div class="quiz-header-left">
+                                <i class="fa fa-file-text-o quiz-icon"></i>
+                                <h3>1 : Quiz</h3>
+                            </div>
+                            <button class="collapse-btn" t-on-click="toggleQuizSection">
+                                <i class="fa" t-att-class="state.quizSectionExpanded ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                            </button>
+                        </div>
+
+                        <t t-if="state.quizSectionExpanded !== false">
+                            <div class="quiz-intro-content">
+                                <!-- Action Buttons -->
+                                <div class="action-buttons">
+                                    <button class="btn-start-quiz" t-on-click.prevent="startQuiz">
+                                        Start Quiz
+                                    </button>
+                                    <button class="btn-later" t-on-click.prevent="laterQuiz">
+                                        Later
+                                    </button>
+                                </div>
+
+                                <!-- Quiz Image -->
+                                <t t-if="state.quizData.image_url">
+                                    <div class="quiz-preview-image">
+                                        <img t-att-src="state.quizData.image_url" alt="Quiz Preview"/>
+                                    </div>
+                                </t>
+
+                                <!-- Quiz Info Cards -->
+                                <div class="quiz-info-row">
+                                    <div class="quiz-info-card">
+                                        <h4>Objective types</h4>
+                                        <div class="info-content">
+                                            <i class="fa fa-check-square-o"></i>
+                                            <span><t t-esc="state.quizData.mcq_count"/> MCQs (auto-scored)</span>
+                                        </div>
+                                    </div>
+                                    <div class="quiz-info-card">
+                                        <h4>Questions</h4>
+                                        <div class="info-content">
+                                            <i class="fa fa-question-circle-o"></i>
+                                            <span>
+                                                <t t-esc="state.quizData.drag_drop_count"/> drag-and-drop questions,
+                                                <t t-esc="state.quizData.multiple_choice_count"/> multiple choice questions
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Instant Feedback Notice -->
+                                <div class="feedback-notice">
+                                    <i class="fa fa-info-circle"></i>
+                                    Instant feedback for each answer
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Quiz Questions View -->
+            <t t-if="state.quizStarted">
+                <div class="quiz-questions-container">
+                    <h3 class="section-title">Quiz Questions</h3>
+
+                    <!-- Questions List -->
+                    <t t-foreach="state.quizQuestions" t-as="question" t-key="question.question_id">
+                        <div class="question-wrapper">
+                            <div class="question-header" t-on-click.prevent="toggleQuestion.bind(this, question.question_id)">
+                                <h4 class="question-title">
+                                    Qs <t t-esc="question_index + 1"/>. <t t-esc="question.question"/>
+                                </h4>
+                                <i class="fa" t-att-class="state.expandedQuestions[question.question_id] ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                            </div>
+
+                            <t t-if="state.expandedQuestions[question.question_id]">
+                                <div class="options-grid">
+                                    <t t-foreach="question.options" t-as="option" t-key="option.option_id">
+                                        <div class="option-box"
+                                             t-att-class="{
+                                                 'selected': state.selectedAnswers[question.question_id] === option.option_id,
+                                                 'correct': state.showResults &amp;&amp; option.is_correct,
+                                                 'incorrect': state.showResults &amp;&amp; state.selectedAnswers[question.question_id] === option.option_id &amp;&amp; !option.is_correct
+                                             }"
+                                             t-on-click.prevent="selectAnswer.bind(this, question.question_id, option.option_id)">
+                                            <span class="option-label">
+                                                <t t-if="option_index === 0">A.</t>
+                                                <t t-elif="option_index === 1">B.</t>
+                                                <t t-elif="option_index === 2">C.</t>
+                                                <t t-elif="option_index === 3">D.</t>
+                                            </span>
+                                            <span class="option-text" t-esc="option.option"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+
+                    <!-- Bottom Action Buttons -->
+                    <div class="bottom-actions">
+                        <button class="btn-secondary-action" t-on-click.prevent="openAssignedModules">
+                            Save &amp; Exit
+                        </button>
+                        <button class="btn-primary-action" t-on-click.prevent="submitQuiz">
+                            Submit
+                        </button>
+                    </div>
+
+                    <!-- Results Display -->
+                    <t t-if="state.showResults">
+                        <div class="results-container">
+                            <h3>Quiz Results</h3>
+                            <div class="score-display">
+                                <div class="score-percentage"><t t-esc="state.quizScore"/>%</div>
+                                <p>You scored <t t-esc="state.correctAnswers"/> out of <t t-esc="state.totalQuestions"/></p>
+                            </div>
+                            <div class="results-actions">
+                                <button class="btn-secondary-action" t-on-click.prevent="openAssignedModules">Close</button>
+                                <button class="btn-primary-action" t-on-click.prevent="retakeQuiz">Retake</button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <!-- No Quiz Available -->
+            <t t-if="!state.quizData">
+                <div class="no-quiz-message">
+                    <i class="fa fa-clipboard"></i>
+                    <p>No quiz available for this module.</p>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_slide_channel_form_inherit_department" model="ir.ui.view">
+        <field name="name">slide.channel.form.inherit.department</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Notebook start aaguradhukku MUNNADI -->
+            <xpath expr="//notebook" position="before">
+                <group>
+                    <field name="department_ids"
+                           string="Departments"
+                           widget="many2many_tags"
+                           placeholder="Select Departments"/>
+                    <field name="department_users_display"/>
+                    <field name="module_author"/>
+                    <field name="accredited_by"/>
+                    <field name="total_duration"/>
+                    <field name="who_should_take"/>
+                    <field name="learning_objectives"/>
+                </group>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+<!--                <button name="_auto_assign_to_departments" type="object" string="Assign Course" class="btn-primary"/>-->
+                <button name="action_assign_mandatory_course"
+                        type="object"
+                        string="Mandatory Course"
+                        class="btn-primary"/>
+                <button name="action_assign_learning_path"
+                        type="object"
+                        string="Learning Path"
+                        class="btn-primary"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

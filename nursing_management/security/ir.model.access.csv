@@ -1,0 +1,52 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_assigned_modules_nurse,assigned.modules nurse,model_assigned_modules,group_nursing_nurse,1,1,1,1
+
+access_assigned_modules_supervisor,assigned.modules supervisor,model_assigned_modules,group_nursing_supervisor,1,0,0,0
+
+access_assigned_modules_it,assigned.modules it,model_assigned_modules,group_nursing_it,1,1,1,1
+
+access_assigned_modules_admin,assigned.modules admin,model_assigned_modules,group_nursing_admin,1,1,1,1
+
+access_mandatory_course_assignment_nurse,mandatory.course.assignment nurse,model_mandatory_course_assignment,group_nursing_nurse,1,1,1,1
+
+access_mandatory_course_assignment_supervisor,mandatory.course.assignment supervisor,model_mandatory_course_assignment,group_nursing_supervisor,1,1,1,1
+
+access_mandatory_course_assignment_it,mandatory.course.assignment it,model_mandatory_course_assignment,group_nursing_it,1,1,1,1
+
+access_mandatory_course_assignment_admin,mandatory.course.assignment admin,model_mandatory_course_assignment,group_nursing_admin,1,1,1,1
+
+access_nurse_schedule_nurse,nurse.schedule nurse,model_nurse_schedule,group_nursing_nurse,1,0,0,0
+
+access_nurse_schedule_supervisor,nurse.schedule supervisor,model_nurse_schedule,group_nursing_supervisor,1,1,1,0
+
+access_nurse_schedule_it,nurse.schedule it,model_nurse_schedule,group_nursing_it,1,1,1,1
+
+access_nurse_schedule_admin,nurse.schedule admin,model_nurse_schedule,group_nursing_admin,1,1,1,1
+
+access_learning_path_nurse,learning.path nurse,model_learning_path,group_nursing_nurse,1,0,0,0
+access_learning_path_supervisor,learning.path supervisor,model_learning_path,group_nursing_supervisor,1,1,1,0
+access_learning_path_it,learning.path it,model_learning_path,group_nursing_it,1,1,1,1
+access_learning_path_admin,learning.path admin,model_learning_path,group_nursing_admin,1,1,1,1
+
+access_learning_path_section_nurse,learning.path.section nurse,model_learning_path_section,group_nursing_nurse,1,0,0,0
+access_learning_path_section_supervisor,learning.path.section supervisor,model_learning_path_section,group_nursing_supervisor,1,1,1,0
+access_learning_path_section_it,learning.path.section it,model_learning_path_section,group_nursing_it,1,1,1,1
+access_learning_path_section_admin,learning.path.section admin,model_learning_path_section,group_nursing_admin,1,1,1,1
+
+access_last_quiz_result_nurse,last.quiz.result nurse,model_last_quiz_result,group_nursing_nurse,1,0,0,0
+access_last_quiz_result_supervisor,last.quiz.result supervisor,model_last_quiz_result,group_nursing_supervisor,1,1,0,0
+access_last_quiz_result_it,last.quiz.result it,model_last_quiz_result,group_nursing_it,1,1,1,0
+access_last_quiz_result_admin,last.quiz.result admin,model_last_quiz_result,group_nursing_admin,1,1,1,1
+
+access_last_quiz_result_line_nurse,last.quiz.result.line nurse,model_last_quiz_result_line,group_nursing_nurse,1,0,0,0
+access_last_quiz_result_line_supervisor,last.quiz.result.line supervisor,model_last_quiz_result_line,group_nursing_supervisor,1,1,0,0
+access_last_quiz_result_line_it,last.quiz.result.line it,model_last_quiz_result_line,group_nursing_it,1,1,1,0
+access_last_quiz_result_line_admin,last.quiz.result.line admin,model_last_quiz_result_line,group_nursing_admin,1,1,1,1
+
+access_course_access_request_wizard_nurse,course.access.request.wizard nurse,model_course_access_request_wizard,group_nursing_nurse,1,0,1,0
+access_course_access_request_supervisor,course.access.request.wizard supervisor,model_course_access_request_wizard,group_nursing_supervisor,1,1,1,0
+access_course_access_request_it,course.access.request.wizard it,model_course_access_request_wizard,group_nursing_it,1,1,1,0
+access_course_access_request_admin,course.access.request.wizard admin,model_course_access_request_wizard,group_nursing_admin,1,1,1,1
+
+

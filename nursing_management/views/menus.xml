@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Nurse Dashboard -->
+    <record id="action_nurse_dashboard" model="ir.actions.client">
+        <field name="name">Nurse Dashboard</field>
+        <field name="tag">nurse_user_info</field>
+        <field name="context">{'no_breadcrumbs': True}</field>
+    </record>
+
+    <menuitem
+        id="menu_nurse_root"
+        name="Nursing Management"
+        sequence="10"
+        action="action_nurse_dashboard"
+        groups="nursing_management.group_nursing_nurse"
+        web_icon="nursing_management,static/description/cameo_logo.jpg"/>
+
+    <!-- Admin Dashboard -->
+    <record id="action_nursing_admin_dashboard" model="ir.actions.client">
+        <field name="name">Nursing Admin Dashboard</field>
+        <field name="tag">nursing_dashboard</field>
+        <field name="target">main</field>
+        <field name="context">{'no_breadcrumbs': True}</field>
+    </record>
+
+    <menuitem
+        id="menu_nursing_admin_root"
+        name="Admin Dashboard"
+        sequence="20"
+        action="action_nursing_admin_dashboard"
+        groups="nursing_management.group_nursing_admin"
+        web_icon="nursing_management,static/description/cameo_logo.jpg"/>
+
+
+
+
+<!--    <menuitem-->
+<!--        id="menu_nurse_dashboard"-->
+<!--        name="Nurse Dashboard"-->
+<!--        parent="menu_nursing_root"-->
+<!--        action="action_nurse_dashboard"-->
+<!--        sequence="4"/>-->
+
+    <!--    admin dashboard-->
+<!--    <record id="action_nursing_dashboard" model="ir.actions.client">-->
+<!--        <field name="name">Nursing Dashboard</field>-->
+<!--        <field name="tag">nursing_dashboard</field>-->
+<!--    </record>-->
+
+<!--    <menuitem-->
+<!--        id="menu_nursing_dashboard"-->
+<!--        name="Dashboard"-->
+<!--        parent="menu_nursing_root"-->
+<!--        action="action_nursing_dashboard"-->
+<!--        groups="nursing_management.group_nursing_admin"-->
+<!--        sequence="3"/>-->
+
+
+<!--    <menuitem id="menu_mandatory_course_root"-->
+<!--              name="Mandatory Courses"-->
+<!--              parent="menu_nursing_root"-->
+<!--              action="action_mandatory_course_assignment"-->
+<!--              sequence="2"/>-->
+<!--    -->
+    <!--    onboarding menu-->
+<!--    <record id="action_onboarding_dashboard" model="ir.actions.client">-->
+<!--        <field name="name">Onboarding Dashboard</field>-->
+<!--        <field name="tag">onboarding_dashboard</field>-->
+<!--    </record>-->
+
+<!--    <menuitem-->
+<!--        id="menu_onboarding_dashboard"-->
+<!--        name="Home"-->
+<!--        parent="menu_nursing_root"-->
+<!--        action="action_onboarding_dashboard"-->
+<!--        sequence="1"/>-->
+
+<!--    Learning path-->
+<!--    <menuitem-->
+<!--        id="menu_learning_paths"-->
+<!--        name="Learning Paths"-->
+<!--        parent="menu_nursing_root"-->
+<!--        action="action_learning_path"-->
+<!--        groups="nursing_management.group_nursing_nurse"-->
+<!--        sequence="6"/>-->
+
+</odoo>

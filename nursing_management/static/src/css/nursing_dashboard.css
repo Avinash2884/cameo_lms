@@ -1,0 +1,139 @@
+:root{
+    --blue:#005a7d;
+    --red:#dc2122;
+}
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    height:100%;
+    font-family:Inter,system-ui,sans-serif;
+    background:#f5f7fb;
+}
+
+/* ===== LAYOUT ===== */
+.nurse-layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.nurse-sidebar{
+    position:fixed;
+    top:56px;                /* Odoo top bar height */
+    bottom:0;
+    width:240px;
+    background:var(--blue);
+    padding:18px 12px;
+    overflow-y:auto;
+    z-index:1000;
+}
+
+.nurse-sidebar a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 16px;
+    margin-bottom:6px;
+    border-radius:10px;
+    font-size:14px;
+    text-decoration:none;
+    transition:all .2s ease;
+    color:white;
+}
+
+.nurse-sidebar a i{
+    font-size:16px;
+    width:22px;
+    text-align:center;
+    color:white;
+}
+
+.nurse-sidebar a:hover{
+    background:#e3f2f7;
+    color:#005a7d;
+}
+
+.nurse-sidebar a:hover i{
+    color:#005a7d;
+}
+.nurse-sidebar a.active{
+    background:#e3f2f7;
+    color:#005a7d;
+}
+
+.nurse-sidebar a.active i{
+    color:#005a7d;
+}
+.nurse-sidebar a,
+.nurse-sidebar a:visited,
+.nurse-sidebar a:active{
+    color:white;
+}
+
+/* ===== CONTENT ===== */
+.nurse-content{
+    margin-left:240px;
+    padding:20px 25px;
+    flex:1;
+    min-height:calc(100vh - 56px);
+    overflow-y:auto;
+}
+
+/* ===== HEADINGS ===== */
+.nurse-content h1,
+.nurse-content h3,
+.nurse-content h4,
+.nurse-content h5{
+    color:var(--blue);
+    font-weight:600;
+}
+
+/* ===== CARDS ===== */
+.card{
+    background:#fff;
+    border-radius:18px;
+    border:1px solid #e5e7eb;
+    padding:20px;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#044a63;
+    color:#fff;
+}
+
+.btn-outline-primary{
+    background:#e3f2f7;
+    border-color:var(--blue);
+    color:#005a7d;
+    border-radius:10px;
+}
+
+.btn-outline-primary:hover{
+    background:var(--blue);
+    color:#fff;
+}
+
+/* ===== SCROLLBAR (optional nice look) ===== */
+.nurse-sidebar::-webkit-scrollbar,
+.nurse-content::-webkit-scrollbar{
+    width:6px;
+}
+
+.nurse-sidebar::-webkit-scrollbar-thumb,
+.nurse-content::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,0.35);
+    border-radius:10px;
+}

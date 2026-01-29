@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- FORM VIEW -->
+        <record id="view_assigned_modules_form" model="ir.ui.view">
+            <field name="name">assigned.modules.form</field>
+            <field name="model">assigned.modules</field>
+            <field name="arch" type="xml">
+                <form string="Assigned Module">
+                    <header>
+                        <button name="action_view_course_website"
+                                type="object"
+                                string="View Course"
+                                class="btn-primary"
+                                icon="fa-play-circle"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="course_id" options="{'no_create': True, 'no_quick_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                            <!-- Optional field
+                            <field name="department_id" options="{'no_create': True, 'no_quick_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                            -->
+                            <field name="user_id" options="{'no_create': True, 'no_quick_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                            <!-- Optional state field
+                            <field name="state"/>
+                            -->
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- LIST VIEW -->
+        <record id="view_assigned_modules_list" model="ir.ui.view">
+            <field name="name">assigned.modules.list</field>
+            <field name="model">assigned.modules</field>
+            <field name="arch" type="xml">
+                <list string="Assigned Modules">
+                    <field name="course_id"/>
+                    <!-- Optional field
+                    <field name="department_id"/>
+                    -->
+                    <field name="user_id"/>
+                    <!-- Optional state field
+                    <field name="state"/>
+                    -->
+                </list>
+            </field>
+        </record>
+
+        <!-- KANBAN VIEW -->
+        <record id="view_assigned_modules_kanban" model="ir.ui.view">
+            <field name="name">assigned.modules.kanban.professional</field>
+            <field name="model">assigned.modules</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_full_column">
+                    <field name="course_id"/>
+                    <field name="user_id"/>
+                    <field name="can_access"/>
+
+                    <templates>
+                        <t t-name="card">
+
+                            <!-- HEADER -->
+                            <div class="px-3 py-2 rounded-top-4 d-flex align-items-center"
+                                 style="background:linear-gradient(135deg,#005a7d,#007fa3); color:#ffffff;">
+                                <i class="fa fa-book me-2"/>
+                                <strong class="text-truncate">
+                                    <field name="course_id"/>
+                                </strong>
+                            </div>
+
+                            <!-- BODY -->
+                            <div class="p-3 small">
+
+                                <!-- USER -->
+                                <div class="mb-3">
+                                    <span class="text-muted">User</span><br/>
+                                    <strong>
+                                        <field name="user_id"/>
+                                    </strong>
+                                </div>
+
+                                <!-- ACTION -->
+                                <div class="text-end">
+                                    <button t-if="record.can_access.raw_value"
+                                            type="object"
+                                            name="action_view_course_website"
+                                            class="btn btn-primary btn-sm oe_kanban_action">
+                                        <i class="fa fa-play-circle me-1"/>
+                                        View Course
+                                    </button>
+
+<!--                                    <span t-if="!record.can_access.raw_value"-->
+<!--                                          name="action_request_access"-->
+<!--                                          class="btn btn-secondary btn-sm oe_kanban_action">-->
+<!--                                        Request Access-->
+<!--                                    </span>-->
+                                    <button t-if="!record.can_access.raw_value"
+                                            type="object"
+                                            name="action_request_access"
+                                            class="btn btn-secondary btn-sm oe_kanban_action">
+                                        Request Access
+                                    </button>
+                                </div>
+
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ACTION -->
+        <record id="action_assigned_modules" model="ir.actions.act_window">
+            <field name="name">Assigned Modules</field>
+            <field name="res_model">assigned.modules</field>
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+
+        <!-- OPTIONAL MENU ITEMS -->
+        <!--
+        <menuitem id="menu_nursing_root" name="Nursing Management" sequence="10"/>
+        <menuitem id="menu_assigned_modules" name="Assigned Modules" parent="menu_nursing_root" action="action_assigned_modules"/>
+        -->
+    </data>
+</odoo>

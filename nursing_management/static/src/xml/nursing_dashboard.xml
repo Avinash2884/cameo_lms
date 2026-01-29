@@ -1,0 +1,91 @@
+<templates xml:space="preserve">
+<t t-name="NursingDashboard">
+    <div class="nurse-layout">
+        <div class="nurse-sidebar">
+            <a href="#profile">
+                <i class="fa fa-clipboard"></i>
+                Dashboard
+            </a>
+            <a href="#" t-on-click.prevent="openAddUser">
+                <i class="fa fa-user-plus"></i>
+                Add New User
+            </a>
+            <a href="#" t-on-click.prevent="renderCalendar">
+                <i class="fa fa-pencil"></i>
+                Schedule
+            </a>
+            <a href="#courses">
+                <i class="fa fa-bar-chart"></i>
+                Institutional Reports
+            </a>
+            <a href="#courses" t-on-click.prevent="openELearning">
+                <i class="fa fa-book"></i>
+                Course Library Management
+            </a>
+            <a href="#courses">
+                <i class="fa fa-file-text-o"></i>
+                Compliance &amp; Accreditation Tracker
+            </a>
+            <a href="#courses">
+                <i class="fa fa-random"></i>
+                System Integration
+            </a>
+            <a href="#courses">
+                <i class="fa fa-heart-o"></i>
+                Wellness &amp; Support Reports
+            </a>
+        </div>
+
+
+        <!-- ===== CONTENT ===== -->
+        <div class="nurse-content container-fluid py-3">
+
+            <!-- ✅ DASHBOARD PAGE -->
+            <t t-if="state.activePage === 'dashboard'">
+                <h2>Welcome to Nursing Dashboard</h2>
+                <p>Select Schedule from sidebar</p>
+            </t>
+
+            <!-- ✅ ADD USER PAGE -->
+            <t t-if="state.activePage === 'addUser'">
+                <h2>Add New User</h2>
+                <p>Form to add a new user will go here.</p>
+            </t>
+
+            <!-- ✅ SCHEDULE PAGE -->
+            <t t-if="state.activePage === 'schedule'">
+                <div class="schedule-wrapper">
+                    <!-- HEADER -->
+                    <div class="schedule-header d-flex justify-content-between align-items-center">
+                        <h2>Schedule</h2>
+                        <div class="filters d-flex gap-2">
+                            <select class="form-select">
+                                <option>Department</option>
+                            </select>
+                            <select class="form-select">
+                                <option>Role</option>
+                            </select>
+                            <select class="form-select">
+                                <option>Monthly</option>
+                            </select>
+                            <button class="btn btn-primary" t-on-click="openAddPopup">
+                                + Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- CALENDAR -->
+                    <div id="calendar" class="schedule-calendar mt-3"></div>
+                </div>
+            </t>
+
+            <!-- ✅ OTHER PAGES PLACEHOLDER -->
+            <t t-if="['reports','library','compliance','integration','wellness'].includes(state.activePage)">
+                <h2 t-esc="state.activePage.charAt(0).toUpperCase() + state.activePage.slice(1)"/>
+                <p>Content for <t t-esc="state.activePage"/> page goes here.</p>
+            </t>
+
+        </div>
+    </div>
+</t>
+</templates>

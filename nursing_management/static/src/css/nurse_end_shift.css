@@ -1,0 +1,82 @@
+/* ===== SHIFT POPUP ===== */
+
+.shift-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.shift-modal-card {
+    background: #fff;
+    width: 460px;
+    max-width: 92%;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+
+.fw-bold {
+    color: black;
+}
+
+/* Emojis */
+.emoji-row {
+    display: flex;
+    gap: 14px;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+/* Slider */
+.stress-slider {
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* Rating note */
+.rating-box {
+    color: black;
+    background: #f3f4f6;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Submit button */
+.submit-shift-btn {
+    width: 50%;
+    background: #005a7d;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.submit-shift-btn:hover {
+    background: #00445f;
+}
+
+.form-select{
+    color: black;
+}
+
+.btn-secondary{
+    width: 30%;
+}
+
+textarea.form-control {
+    color: black;
+}

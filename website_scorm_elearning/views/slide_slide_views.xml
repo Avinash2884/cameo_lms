@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_slide_slide_form_inherit_scorm" model="ir.ui.view">
+            <field name="name">slide.slide.form</field>
+            <field name="model">slide.slide</field>
+            <field name="inherit_id" ref="website_slides.view_slide_slide_form"/>
+            <field name="arch" type="xml">
+                <field name="document_binary_content" position="after">
+                    <field name="is_amazon_s3" invisible="slide_category != 'scorm'"/>
+                    <field name="scorm_data" widget="many2many_binary" invisible="slide_category != 'scorm'"/>
+                    <field name="filename" invisible="slide_category != 'scorm'" string="File Path" force_save="1" readonly="slide_category == 'scorm'"/>
+                    <field name="scorm_version" invisible="not scorm_data" required="slide_category == 'scorm'"/>
+                </field>
+                <field name="user_id" position="before">
+                    <field name="scorm_completion_on_finish" invisible="slide_category != 'scorm'"/>
+                    <field name="scorm_passed_xp" invisible="slide_category != 'scorm'" required="slide_category == 'scorm'"/>
+                    <field name="scorm_completed_xp" invisible="slide_category != 'scorm'" required="slide_category == 'scorm'"/>
+                    <field name="manifest_file" invisible="1"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,56 @@
+<templates xml:space="preserve">
+
+    <t t-name="NurseEndShiftPopup">
+        <t t-if="state.showEndShiftPopup">
+            <div class="shift-modal-overlay">
+
+                <div class="shift-modal-card">
+
+                    <h3 class="modal-title">How was your shift today?</h3>
+
+                    <!-- Emoji row -->
+                    <div class="emoji-row">
+                        <span>😊</span>
+                        <span>🙂</span>
+                        <span>😐</span>
+                        <span>😥</span>
+                        <span>😔</span>
+                    </div>
+
+                    <!-- Stress -->
+                    <div class="mt-3">
+                        <label class="fw-bold">Stress Level (1 = Low, 5 = High)</label>
+                        <input type="range" min="1" max="5" class="stress-slider"/>
+                        <div class="rating-box">
+                            Ratings : 1 - Very Poor | 2 - Poor | 3 - Average | 4 - Good | 5 - Excellent
+                        </div>
+                    </div>
+
+                    <!-- Feedback -->
+                    <div class="mt-3">
+                        <label class="fw-bold">Anything you'd like to share about today's shift?</label>
+                        <textarea class="form-control mt-2" rows="3"></textarea>
+                    </div>
+
+                    <!-- Handover -->
+                    <div class="mt-3">
+                        <label class="fw-bold">Is handover completed?</label>
+                        <select class="form-select mt-2">
+                            <option>Select...</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <button class="btn btn-secondary" t-on-click="closeEndShiftPopup">Cancel</button>
+                        <button class="btn submit-shift-btn">Submit</button>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </t>
+
+</templates>

@@ -1,0 +1,290 @@
+<templates xml:space="preserve">
+    <t t-name="NurseLessons">
+
+        <div class="lessons-wrapper">
+
+            <!-- Header Card -->
+            <div class="row mb-3">
+                <div id="title" class="p-4 mb-4">
+
+                    <!-- Left title -->
+                    <h3 class="lined mb-3">
+                        <i class="fa fa-chart-bar text-primary me-2"></i>
+                        Lessons
+                    </h3>
+
+                    <!-- Right overview -->
+                    <div class="Overview mb-3">
+                        <span class="px-3 py-1">
+                            Overview : <strong t-esc="state.currentCourse.title"/>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Course Header - Side by Side Layout -->
+            <div id="course_header">
+                <!-- Left Card: Course Details -->
+                <div id="mod" class="card p-4 mb-4">
+                    <div>
+                        <h3 class="mb-4" t-esc="state.currentCourse.title"/>
+
+                        <!-- Duration -->
+                        <div class="detail-row mb-3">
+                            <div class="detail-label">
+                                <i class="fa fa-clock-o me-2"></i>
+                                <span>Duration</span>
+                            </div>
+                            <div class="detail-value" t-esc="state.courseDetails.total_duration || '3-4 hours'"/>
+                        </div>
+
+                        <!-- Module Author -->
+                        <div class="detail-row mb-3">
+                            <div class="detail-label">
+                                <i class="fa fa-user me-2"></i>
+                                <span>Module Author</span>
+                            </div>
+                            <div class="detail-value" t-esc="state.courseDetails.module_author || 'Infection Control Team'"/>
+                        </div>
+
+                        <!-- Who Should Take It -->
+                        <div class="detail-row mb-3">
+                            <div class="detail-label">
+                                <i class="fa fa-book me-2"></i>
+                                <span>Who Should Take It</span>
+                            </div>
+                            <div class="detail-value" t-esc="state.courseDetails.who_should_take || 'All nurses handling patient medication'"/>
+                        </div>
+
+                        <!-- Completion Requirement -->
+                        <div class="detail-row">
+                            <div class="detail-label">
+                                <i class="fa fa-check me-2"></i>
+                                <span>Completion Requirement</span>
+                            </div>
+                            <div class="detail-value">100% lessons + quiz + simulation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: Learning Objectives -->
+                <t t-if="state.learningObjectives">
+                    <div id="learn" class="card p-4 mb-4">
+                        <h3 class="mb-3">
+                            <i class="fa fa-bullseye text-primary me-2"></i>
+                            Learning Objectives
+                        </h3>
+                        <div class="learning-objectives-content">
+                            <!-- Parse and display bullet points -->
+                            <t t-foreach="state.learningObjectives.split('•').filter(item => item.trim())" t-as="objective" t-key="objective_index">
+                                <div class="objective-item mb-2">
+                                    <span class="bullet-point">•</span>
+                                    <span t-esc="objective.trim()"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <!-- Lessons Accordion -->
+            <div class="lessons-accordion">
+                <t t-if="state.coursesContents.length">
+                    <t t-foreach="state.coursesContents" t-as="content" t-key="content.content_id">
+                        <t t-if="content.type !== 'quiz'">
+                        <div class="lesson-accordion-item card mb-3">
+                            <!-- Lesson Header (Clickable) -->
+                            <div class="lesson-header" t-on-click="() => this.toggleLesson(content.content_id)">
+                                <h5 class="lesson-title mb-0">
+                                    <span t-esc="content.title"/>
+                                </h5>
+                                <i t-attf-class="fa fa-chevron-{{ state.expandedLessons[content.content_id] ? 'up' : 'down' }} toggle-icon"></i>
+                            </div>
+
+                            <!-- Lesson Body (Expandable) -->
+                            <div t-attf-class="lesson-body {{ state.expandedLessons[content.content_id] ? 'expanded' : 'collapsed' }}">
+                                <div class="lesson-content p-4">
+
+                                    <!-- Format and Language Row -->
+                                    <div class="row mb-4">
+                                        <!-- Format Column -->
+                                        <div class="col-md-6">
+                                            <h6 class="content-section-title mb-3">Format</h6>
+                                            <t t-if="content.type === 'video'">
+                                                <button class="btn btn-primary" t-on-click="(ev) => this.openContent(content)">
+                                                    <i class="fa fa-play me-2"></i>
+                                                    Play Video
+                                                </button>
+                                            </t>
+                                            <t t-elif="content.type === 'document'">
+                                                <button class="btn btn-primary" t-on-click="(ev) => this.openContent(content)">
+                                                    <i class="fa fa-file-pdf-o me-2"></i>
+                                                    View Document
+                                                </button>
+                                            </t>
+                                            <t t-elif="content.type === 'quiz'" class="display:none">
+                                                <button class="btn btn-warning" t-on-click="(ev) => this.openContent(content)">
+                                                    <i class="fa fa-question-circle me-2"></i>
+                                                    Take Quiz
+                                                </button>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="text-muted">Interactive content</span>
+                                            </t>
+                                        </div>
+
+                                        <!-- Language Column -->
+                                        <div class="col-md-6">
+                                            <h6 class="content-section-title mb-3">Language</h6>
+                                            <p class="mb-0">
+                                                <t t-if="content.languages">
+                                                    <span t-esc="content.languages"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span>English, Hindi, Tamil</span>
+                                                </t>
+                                            </p>
+                                        </div>
+
+                                        <!-- Bookmark Icon -->
+                                        <div class="bookmark-icon">
+                                            <i class="fa fa-bookmark-o"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- Key Points Section -->
+                                    <div class="key-points-section">
+                                        <h6 class="content-section-title mb-3">Key Points:</h6>
+                                        <t t-if="content.key_points and content.key_points.length">
+                                            <ul class="key-points-list">
+                                                <t t-foreach="content.key_points" t-as="point" t-key="point_index">
+                                                    <li t-esc="point"/>
+                                                </t>
+                                            </ul>
+                                        </t>
+                                        <t t-else="">
+                                            <ul class="key-points-list">
+                                                <li>Understand the core concepts and principles</li>
+                                                <li>Apply knowledge to practical scenarios</li>
+                                                <li>Demonstrate competency in required skills</li>
+                                            </ul>
+                                        </t>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                    </t>
+                </t>
+
+                <t t-else="">
+                    <div class="card p-5 text-center">
+                        <i class="fa fa-book" style="font-size: 48px; color: #cbd5e1; margin-bottom: 16px;"></i>
+                        <p class="text-muted mb-0" style="font-size: 1.125rem;">No content available for this module.</p>
+                    </div>
+                </t>
+            </div>
+
+            <!-- ================= CONTENT VIEWER MODAL ================= -->
+            <t t-if="state.activeContent">
+                <div class="content-viewer-backdrop" t-on-click.self="() => this.closeContentViewer()">
+                    <div class="content-viewer-modal">
+
+                        <!-- Modal Header -->
+                        <div class="content-viewer-header">
+                            <div>
+                                <h5 class="mb-1" t-esc="state.activeContent.title"/>
+                                <span t-if="state.activeContent.type === 'video'" class="badge bg-danger">
+                                    <i class="fa fa-play-circle"></i> Video
+                                </span>
+                                <span t-if="state.activeContent.type === 'document'" class="badge bg-primary">
+                                    <i class="fa fa-file-pdf-o"></i> Document
+                                </span>
+                            </div>
+                            <button class="btn-close-viewer" t-on-click="() => this.closeContentViewer()">
+                                <i class="fa fa-times"></i>
+                            </button>
+                        </div>
+
+                        <!-- Modal Body -->
+                        <div class="content-viewer-body">
+
+                            <!-- VIDEO CONTENT -->
+                            <t t-if="state.activeContent.type === 'video' and state.activeContent.video_url">
+                                <div class="video-container">
+                                    <t t-if="state.activeContent.video_url.includes('youtube.com/embed')">
+                                        <!-- YouTube Embed -->
+                                        <iframe
+                                            t-att-src="state.activeContent.video_url"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                            allowfullscreen=""
+                                            class="video-iframe">
+                                        </iframe>
+                                    </t>
+                                    <t t-else="">
+                                        <!-- Regular Video -->
+                                        <video controls="" class="video-player">
+                                            <source t-att-src="state.activeContent.video_url" type="video/mp4"/>
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </t>
+                                </div>
+                            </t>
+
+                            <!-- DOCUMENT CONTENT (PDF) -->
+                            <t t-if="state.activeContent.type === 'document' and state.activeContent.document_url">
+                                <div class="document-container">
+                                    <iframe
+                                        t-att-src="state.activeContent.document_url"
+                                        class="document-iframe">
+                                    </iframe>
+                                </div>
+                            </t>
+
+                            <!-- QUIZ CONTENT -->
+                            <t t-if="state.activeContent.type === 'quiz'">
+                                <div class="quiz-container p-5 text-center">
+                                    <i class="fa fa-question-circle" style="font-size: 64px; color: #ffc107; margin-bottom: 24px;"></i>
+                                    <h4 class="mb-3">Ready to take the quiz?</h4>
+                                    <p class="text-muted mb-4">
+                                        This assessment will help evaluate your understanding of the material.
+                                    </p>
+                                    <button class="btn btn-warning btn-lg">
+                                        <i class="fa fa-play-circle"></i> Start Quiz
+                                    </button>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Modal Footer -->
+                        <div class="content-viewer-footer">
+                            <button class="btn btn-secondary" t-on-click="() => this.closeContentViewer()">
+                                <i class="fa fa-times"></i> Close
+                            </button>
+                            <div>
+                                <t t-if="state.activeContent.type === 'document' and state.activeContent.document_url">
+                                    <a t-att-href="state.activeContent.document_url + '?download=true'"
+                                       class="btn btn-outline-primary me-2"
+                                       download="">
+                                        <i class="fa fa-download"></i> Download PDF
+                                    </a>
+                                </t>
+                                <button class="btn btn-success" t-if="!state.activeContent.completed">
+                                    <i class="fa fa-check"></i> Mark as Completed
+                                </button>
+                                <button class="btn btn-outline-success" t-if="state.activeContent.completed" disabled="">
+                                    <i class="fa fa-check-circle"></i> Completed
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+        </div>
+
+    </t>
+</templates>

@@ -1,0 +1,363 @@
+<templates xml:space="preserve">
+<t t-name="onboarding_management.OnboardingDashboard">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        font-family: "Inter", system-ui, sans-serif;
+    }
+
+    /* ===== Layout ===== */
+    .onboard-layout {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        bottom: 0;
+        width: 220px;
+        overflow-y: auto;
+        padding: 20px 12px;
+        background: linear-gradient(180deg, #4b6cb7, #182848); /* professional blue gradient */
+        z-index: 999;
+    }
+
+    .sidebar-title {
+        color: #f0f4f8;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 10px 12px;
+        margin-bottom: 6px;
+        border-radius: 6px;
+        color: #ffffff;
+        font-size: 14px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background: rgba(255,255,255,0.15);
+    }
+
+    /* ===== Content ===== */
+    .content {
+        margin-left: 220px;
+        padding: 20px 25px;
+        flex: 1;
+        overflow-y: auto;
+        height: calc(100vh - 56px);
+    }
+
+    .content-box {
+        background: linear-gradient(135deg, #ffffff, #f1f5f9); /* subtle gradient */
+        border-radius: 12px;
+        padding: 25px 30px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .section {
+        margin-bottom: 30px;
+    }
+
+    .section:last-child {
+        margin-bottom: 0;
+    }
+
+    .section h5 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1f3c88; /* dark blue for headings */
+        margin-bottom: 10px;
+    }
+
+    .section p {
+        font-size: 14px;
+    }
+
+    /* ===== Pills ===== */
+    .pill {
+        border-radius: 10px;
+        padding: 10px 14px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1f2937;
+        transition: 0.3s;
+    }
+
+    .pill:hover {
+        color: white;
+    }
+
+    /* ===== Buttons ===== */
+    .btn-primary {
+        border: none;
+        color: #fff;
+        font-size: 14px;
+        padding: 8px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    /* ===== Video Responsive ===== */
+    .video-wrapper {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 10px;
+    }
+
+    .video-wrapper iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+    .core-value {
+        display: inline-block;
+        background-color: #e0f7fa;
+        color: #00796b;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+    }
+
+    .core-value:hover {
+        background-color: #b2ebf2;
+        color: #004d40;
+        transform: translateY(-2px);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+    .value-pill, .dept-pill {
+        display:inline-block;
+        padding:8px 16px;
+        border-radius:20px;
+        font-weight:500;
+        transition: all 0.3s;
+        font-size:0.95rem;
+    }
+
+    .value-pill:hover, .dept-pill:hover {
+        background:#d0eef7;
+        transform: translateY(-2px);
+    }
+
+    .card {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    }
+</style>
+
+<div class="onboard-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-title">ONBOARDING</div>
+        <a href="#welcome">Welcome</a>
+        <a href="#video">Welcome Video</a>
+        <a href="#history">History</a>
+        <a href="#core_value">Core Values</a>
+        <a href="#clinical">Departments</a>
+        <a href="#supports">Support</a>
+        <a href="#compliance">Compliance</a>
+        <a href="#general">General Safety Protocols</a>
+        <a href="#hospital">Hospital Information Systems</a>
+        <a href="#patient">Patient Interaction</a>
+        <a href="#finish">Finish</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <div class="content-box">
+
+            <div id="welcome" class="section">
+                <h5>Welcome</h5>
+                <p>
+                    We are delighted to have you as part of our team. Our culture is built on respect, empathy, teamwork and continuous learning.
+                </p>
+            </div>
+
+            <div id="video" class="section">
+                <h5>Welcome Video</h5>
+                <div class="video-wrapper">
+                    <iframe t-att-src="'https://www.youtube.com/embed/dQw4w9WgXcQ'"
+                            allowfullscreen="allowfullscreen"/>
+                </div>
+            </div>
+            <div class="row g-4">
+                <!-- Our History -->
+                <div id="history" class="col-md-6" >
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Our History</h5>
+                        <ul class="history-list" style="list-style:none; padding:0; margin:0;">
+                            <li class="mb-3">
+                                <span style="background:#d0eef7; color:#007b8f; font-weight:600; padding:6px 12px; border-radius:12px; margin-right:10px;">1995</span>
+                                <strong>20-bed community clinic</strong><br/>
+                                <small style="color:#555;">Started in Chennai focused on maternal &amp; child health.</small>
+                            </li>
+                            <li class="mb-3">
+                                <span style="background:#d0eef7; color:#007b8f; font-weight:600; padding:6px 12px; border-radius:12px; margin-right:10px;">2002</span>
+                                <strong>Expanded to 150-bed multi-specialty</strong><br/>
+                                <small style="color:#555;">Broader services and increased capacities.</small>
+                            </li>
+                            <li class="mb-3">
+                                <span style="background:#d0eef7; color:#007b8f; font-weight:600; padding:6px 12px; border-radius:12px; margin-right:10px;">2015</span>
+                                <strong>NABH &amp; JCI Recognition</strong><br/>
+                                <small style="color:#555;">Accreditations for patient safety and quality.</small>
+                            </li>
+                            <li>
+                                <span style="background:#d0eef7; color:#007b8f; font-weight:600; padding:6px 12px; border-radius:12px; margin-right:10px;">2020+</span>
+                                <strong>500-bed institution &amp; innovation</strong><br/>
+                                <small style="color:#555;">Robotic surgery, AI diagnostics, organ transplant programs.</small>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Core Values -->
+                <div id="core_value" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Core Values</h5>
+                        <div class="d-flex flex-column gap-3">
+                            <span class="value-pill">Compassion</span>
+                            <span class="value-pill">Integrity</span>
+                            <span class="value-pill">Excellence</span>
+                            <span class="value-pill">Innovation</span>
+                            <span class="value-pill">Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clinical Departments -->
+                <div id="clinical" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Clinical Departments</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <span class="dept-pill">Medicine</span>
+                            <span class="dept-pill">Surgery</span>
+                            <span class="dept-pill">Pediatrics</span>
+                            <span class="dept-pill">Cardiology</span>
+                            <span class="dept-pill">Orthopedics</span>
+                            <span class="dept-pill">Diagnostics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supports &amp; Administrative -->
+                <div id="supports" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Supports &amp; Administrative</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <span class="dept-pill">Pharmacy</span>
+                            <span class="dept-pill">Physiotherapy &amp; Rehab</span>
+                            <span class="dept-pill">Blood Bank</span>
+                            <span class="dept-pill">Human Resources</span>
+                            <span class="dept-pill">IT Services</span>
+                            <span class="dept-pill">Facilities &amp; Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="compliance" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Compliance &amp; legal Training</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <span class="dept-pill">Accreditation (NABH / JCI)</span>
+                            <span class="dept-pill">Legal Responsibilities</span>
+                            <span class="dept-pill">Workplace Safety &amp; Protections</span>
+                            <span class="dept-pill">Quiz &amp; Acknowledgement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="general" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">General Safety Protocols &amp; Emergency Preparedness</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <span class="dept-pill">Fire Safety Procedures</span>
+                            <span class="dept-pill">Electrical &amp; Chemical Hazards</span>
+                            <span class="dept-pill">Infection Prevention Basics</span>
+                            <span class="dept-pill">Waste Segregation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hospital" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Hospital Information Systems &amp; IT Policies</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <span class="dept-pill">Hospital LMS Overview</span>
+                            <span class="dept-pill">EHR System Overview</span>
+                            <span class="dept-pill">Cybersecurity Basics</span>
+                            <span class="dept-pill">Data Confidentiality &amp; Compliance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="patient" class="col-md-6">
+                    <div class="card shadow-sm p-4 h-100" style="border-radius:18px; background:#fff;">
+                        <h5 class="mb-4" style="color:#2c3e50; font-weight:1000;">Patient Interaction &amp; Communication Training</h5>
+                        <div class="d-flex flex-column gap-2">
+                            <span class="dept-pill">Professional Communication Etiquette</span>
+                            <span class="dept-pill">Heading Difficult Conversations</span>
+                            <span class="dept-pill">Cultural Sensitivity</span>
+                            <span class="dept-pill">Team Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="finish" class="section">
+                <div class="card p-4 text-center finish-card">
+                    <div class="finish-icon">✅</div>
+                    <h5 class="mt-3">You're All Set!</h5>
+                    <p class="text-muted mt-2">
+                        You have successfully reviewed all onboarding sections.
+                        Please mark this onboarding as completed.
+                    </p>
+                    <button class="btn btn-primary ">
+                        ✔ Mark as Completed
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</t>
+</templates>

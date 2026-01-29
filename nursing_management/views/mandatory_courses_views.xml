@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- ================= FORM VIEW ================= -->
+        <record id="view_mandatory_course_form" model="ir.ui.view">
+            <field name="name">mandatory.course.assignment.form</field>
+            <field name="model">mandatory.course.assignment</field>
+            <field name="arch" type="xml">
+                <form string="Mandatory Course">
+                    <header>
+                        <button name="action_view_course_website"
+                                type="object"
+                                string="View Course"
+                                class="btn-primary"
+                                icon="fa-play-circle"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="course_id"
+                                   options="{'no_create': True,'no_quick_create': True,'no_create_edit':True,'no_open': True}"/>
+                            <field name="department_id"
+                                   options="{'no_create': True,'no_quick_create': True,'no_create_edit':True,'no_open': True}"/>
+                            <field name="user_id"
+                                   options="{'no_create': True,'no_quick_create': True,'no_create_edit':True,'no_open': True}"/>
+                            <field name="state"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ================= LIST VIEW ================= -->
+        <record id="view_mandatory_course_list" model="ir.ui.view">
+            <field name="name">mandatory.course.assignment.list</field>
+            <field name="model">mandatory.course.assignment</field>
+            <field name="arch" type="xml">
+                <list string="Mandatory Courses">
+                    <field name="course_id"/>
+                    <field name="department_id"/>
+                    <field name="user_id"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- ================= KANBAN VIEW ================= -->
+        <record id="view_mandatory_course_kanban" model="ir.ui.view">
+            <field name="name">mandatory.course.assignment.kanban.responsive</field>
+            <field name="model">mandatory.course.assignment</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_small_column">
+                    <field name="course_id"/>
+                    <field name="user_id"/>
+                    <field name="department_id"/>
+                    <field name="state"/>
+
+                    <templates>
+                        <t t-name="card">
+
+                            <div class="o_kanban_global_click
+                                        bg-white rounded-4 shadow-sm
+                                        w-100"
+                                 style="min-height:110px;">
+
+                                <!-- TOP STRIP -->
+                                <div class="px-3 py-2 text-white rounded-top-4
+                                            d-flex justify-content-between align-items-center
+                                            flex-wrap"
+                                     style="background: linear-gradient(135deg,#dc2626,#f97316);">
+
+                                    <div class="fw-semibold text-truncate"
+                                         style="max-width:75%;">
+                                        <field name="course_id"/>
+                                    </div>
+
+                                    <span t-if="record.state.raw_value == 'assigned'"
+                                          class="badge bg-danger rounded-pill mt-1 mt-md-0">
+                                        Mandatory
+                                    </span>
+                                </div>
+
+                                <!-- BODY -->
+                                <div class="p-3 small text-muted">
+
+                                    <!-- USER -->
+                                    <div class="d-flex align-items-start mb-2">
+                                        <span class="me-2 fs-6">👤</span>
+                                        <div class="text-break">
+                                            <strong>User:</strong>
+                                            <field name="user_id"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- DEPARTMENT -->
+                                    <div class="d-flex align-items-start">
+                                        <span class="me-2 fs-6">🏢</span>
+                                        <div class="text-break">
+                                            <strong>Dept:</strong>
+                                            <field name="department_id"/>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ================= ACTION ================= -->
+        <record id="action_mandatory_course_assignment" model="ir.actions.act_window">
+            <field name="name">Mandatory Courses</field>
+            <field name="res_model">mandatory.course.assignment</field>
+            <field name="view_mode">kanban,list,form</field>
+        </record>
+
+    </data>
+</odoo>

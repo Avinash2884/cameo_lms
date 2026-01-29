@@ -1,0 +1,47 @@
+<odoo>
+    <record id="action_nurse_schedule" model="ir.actions.act_window">
+        <field name="name">Schedule</field>
+        <field name="res_model">nurse.schedule</field>
+        <field name="view_mode">calendar,form</field>
+    </record>
+
+    <record id="view_nurse_schedule_calendar" model="ir.ui.view">
+        <field name="name">nurse.schedule.calendar</field>
+        <field name="model">nurse.schedule</field>
+        <field name="arch" type="xml">
+            <calendar string="Schedule"
+                      date_start="start_date"
+                      date_stop="end_date"
+                      color="department_id">
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="department_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="view_nurse_schedule_form" model="ir.ui.view">
+    <field name="name">nurse.schedule.form</field>
+    <field name="model">nurse.schedule</field>
+    <field name="arch" type="xml">
+        <form string="Add Schedule">
+            <group>
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="department_id"/>
+                <field name="user_ids" widget="many2many_tags"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+            </group>
+            <footer>
+                <button string="Schedule"
+                        type="object"
+                        class="btn-primary"/>
+                <button string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"/>
+            </footer>
+        </form>
+    </field>
+</record>
+
+</odoo>
